@@ -10,8 +10,6 @@ resources:
             spark_version: 15.4.x-scala2.12
             node_type_id: i3.xlarge
             num_workers: 1
-            spark_conf:
-              spark.sql.shuffle.partitions: "8"
           libraries:
             - pypi:
                 package: pandas==2.2.3
