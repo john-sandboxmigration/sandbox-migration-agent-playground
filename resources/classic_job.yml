@@ -1,0 +1,17 @@
+resources:
+  jobs:
+    classic_job:
+      name: ${bundle.target}-sandbox-migration-agent-classic
+      tasks:
+        - task_key: summarize_numbers
+          spark_python_task:
+            python_file: ../src/summarize_numbers.py
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: i3.xlarge
+            num_workers: 1
+            spark_conf:
+              spark.sql.shuffle.partitions: "8"
+          libraries:
+            - pypi:
+                package: pandas==2.2.3
